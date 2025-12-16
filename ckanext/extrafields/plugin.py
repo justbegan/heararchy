@@ -5,9 +5,6 @@ import ckan.plugins.toolkit as toolkit
 # import ckanext.extrafields.cli as cli
 # import ckanext.extrafields.helpers as helpers
 # import ckanext.extrafields.views as views
-from ckanext.extrafields.logic import (
-     action, auth, validators
-)
 
 
 class ExtrafieldsPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
