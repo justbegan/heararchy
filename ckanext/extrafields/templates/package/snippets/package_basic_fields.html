@@ -1,0 +1,368 @@
+{% ckan_extends %}
+
+{% block package_basic_fields_custom %}
+
+   {{ form.select('data_type', id='the_data_type', label=_('Тип'), options=[
+          {'value': 'Отчетные данные'}
+        , {'value': 'ИТ-ресурсы'}
+        , {'value': 'Пространственные данные'}
+        , {'value': 'Справочники'}
+       ], selected=data.data_type if data.data_type else '0', is_required=false) 
+   }}
+   
+   {% if data.data_type=='Отчетные данные' %}
+      {{ form.select('report_type', id='the_report_type', label=_('Вид отчета'), options=[
+             {'value': 'Входящие'}
+           , {'value': 'Исходящие'}
+           , {'value': 'Внутренние'}
+          ], selected=data.report_type if data.report_type else '0', is_required=false) 
+      }}
+      {{form.select('report_refresh_period', id='report-refresh-period', label=_('Периодичность обновления отчета'), options=[
+            {'value':'1 раз в год'},
+            {'value':'2 раза в год'},
+            {'value':'Годовой'},
+            {'value':'Ежегодный'},
+            {'value':'Ежедневно'},
+            {'value':'Ежекартальный,годовой'},
+            {'value':'Ежеквартально'},
+            {'value':'Ежеквартальный'},
+            {'value':'Ежемесячный'},
+            {'value':'Еженедельно'},
+            {'value':'исходящий'},
+            {'value':'квартальный'},
+            {'value':'Позапросу'},
+            {'value':'Полугодовой'},
+            {'value':'Полугодовой,годовой'},
+            {'value':'нетданных'},
+            {'value':'Еженедельный'},
+            {'value':'Публичный'},
+            {'value':'Ежемесячно'},
+            {'value':'Еженедельный,ежемесячный,ежеквартальный,полугодовой,годовой'},
+            {'value':'3разавгод,померепоступленияпорученияотМинистерствафинансовРеспубликиСаха(Якутия)'},
+            {'value':'Ежегодно'},
+            {'value':'Ежеквартально,ежегодно'},
+            {'value':'Ежеквартальный,годовой'},
+            {'value':'померенеобходимостивходеисполнениябюджетнойсметы'},
+            {'value':'Пофакту'},
+            {'value':'Развполгода'},
+            {'value':'Ежедневный'},
+            {'value':'до20январягода,следующегозаотчетным(Годовая)'},
+            {'value':'до10-гочисласледующегомесяцапослеотчетногопериода(Квартальная),до20январягода,следующегозаотчетным(Годовая)'},
+            {'value':'до30марта(Годовая)'},
+            {'value':'до30апреля(Годовая)'},
+            {'value':'1апреля(Годовая)'},
+            {'value':'16февраляпослеотчетногопериода(годовая)'},
+            {'value':'непозднее20числапослеотчетногопериода.Заянварь-декабрь-непозднее8февралягода,следующегозаотчетным(Квартальная)'},
+            {'value':'20января(годовая)'},
+            {'value':'до25февраля(годовая)'},
+            {'value':'3февраля(1разв3-4года)'},
+            {'value':'непозднее15числапослеотчетногопериода(Месячная)'},
+            {'value':'Месячная'},
+            {'value':'Годовая'},
+            {'value':'Месячная(привозникновениивакансий)'},
+            {'value':'1разв2года'},
+            {'value':'Послеодногорабочегоднясоднязаключениядоговора(Месячная)'},
+            {'value':'до15числаследующегомесяца(Месячная)'},
+            {'value':'до25-гочисласледующегомесяцапослеотчетногопериода(Квартальная)'},
+            {'value':'до10-гочисласледующегомесяцапослеотчетногопериода(Квартальная)'},
+            {'value':'до25январягода,следующегозаотчетным(Годовая)'},
+            {'value':'Ежеквартальновсрокдо15числамесяца'},
+            {'value':'с1по10числоЕжемесячная'},
+            {'value':'с1по4числоЕжемесячно'}
+          ], selected=data.report_refresh_period if data.report_refresh_period else '0', is_required=false) 
+        }}
+      {{form.input('responsible_person', label=_('Ответсвтенный'), id='field-responsible_person', placeholder=_('Сотрудник'), value=data.responsible_person, error=errors.responsible_person, classes=['constrol-medium']) }}
+      {{form.input('addres', label=_('Адресат'), id='field-addres', placeholder=_('Адресат'), value=data.report_adresat, error=errors.addres, classes=['constrol-medium']) }}
+      {% set organizations_available = h.organizations_available('create_dataset') %}
+     {% set existing_org = data.report_executer or data.group_id %}
+     <div class="form-group control-medium">
+       <label for="field-organizations" class="form-label">{{ h.humanize_entity_type('organization', default_group_type, 'default label') or _('Исполнитель отчета') }}</label>
+       <div class="controls">
+         <select id="field-organizations" name="owner_org" data-module="autocomplete">
+           <option value="" {% if not selected_org and data.id %} selected="selected" {% endif %}>{{ h.humanize_entity_type('organization', default_group_type, 'no label') or _('No Organization') }}</option>
+           {% for organization in organizations_available %}
+             {% set selected_org = (existing_org and existing_org == organization.id) or (not existing_org and not data.id and organization.id == organizations_available[0].id) %}
+             <option value="{{ organization.id }}" {% if selected_org %} selected="selected" {% endif %}>{{ organization.display_name }}</option>
+           {% endfor %}
+         </select>
+       </div>
+     </div>
+      {{form.select('report_category', id='the_report_category', label=_('Категория'), options=[
+             {'value': 'Безопасность'}
+           , {'value': 'Государственные и муниципиальные услуги'}
+           , {'value': 'Дороги и транспорт'}
+           , {'value': 'Досуг и отдых'}
+           , {'value': 'Жилищно-коммунальное хозяйство'}
+           , {'value': 'Забота о животных'}
+           , {'value': 'Здравоохранение'}
+           , {'value': 'Земля и имущество'}
+           , {'value': 'Культура'}
+           , {'value': 'Образование'}
+           , {'value': 'Общественное питание'}
+           , {'value': 'Органы государственной власти'}
+           , {'value': 'Пешеходная инфраструктура'}
+           , {'value': 'Предпринимательство'}
+           , {'value': 'Связь'}
+           , {'value': 'Социальная среда'}
+           , {'value': 'Справочная информация'}
+           , {'value': 'Строительство'}
+           , {'value': 'Территориальное деление'}
+           , {'value': 'Торговля'}
+           , {'value': 'Трудоустройство'}
+           , {'value': 'Улично-дорожная сеть'}
+           , {'value': 'Физическая культура и спорт'}
+           , {'value': 'Финансы'}
+           , {'value': 'Экономика'}
+          ], selected=data.report_category if data.report_category else '0', is_required=false) 
+      }}
+      {{form.select('report_format', id='the_access_level', label=_('Формат отчета'), options=[
+             {'value': 'Excel'}
+           , {'value': 'Word'}
+           , {'value': 'Ввод данных в ИС'}
+          ], selected=data.report_access_level if data.report_access_level else '0', is_required=false) 
+      }}
+      {{form.select('access_level', id='the_access_level', label=_('Уровень досутпа'), options=[
+             {'value': 'ДСП'}
+           , {'value': 'Открытый для ОГВ и подведов'}
+           , {'value': 'Публичный'}
+          ], selected=data.report_access_level if data.report_access_level else '0', is_required=false) 
+      }}
+      {{form.input('url', label=_('Источник данных'), id='field-is-eploitation-year', placeholder=_('http://example.ru'), value=data.url, error=errors.url, classes=['constrol-medium']) }}
+      
+   {% elif data.data_type=='ИТ-ресурсы'%}
+      {{form.input('is_data_list', label=_('Перечень данных в ИС'), id='field-is-data-list', placeholder=_(' '), value=data.is_data_list, error=errors.is_data_list, classes=['constrol-medium']) }}
+      {{form.input('responsible_person', label=_('Ответсвтенный'), id='field-responsible_person', placeholder=_('Сотрудник'), value=data.responsible_person, error=errors.responsible_person, classes=['constrol-medium']) }}
+      {{form.select('is_status', id='the_is_status', label=_('Статус ИС'), options=[
+             {'value': 'в частичном использовании'}
+           , {'value': 'выведен из эксплуатации'}
+           , {'value': 'проектируется'} 
+           , {'value': 'эксплуатируется'}
+          ], selected=data.is_status if data.is_status else '0', is_required=false) 
+      }}
+      {{form.input('is_exploitation_year', label=_('Год ввода в эксплуатацию ИС'), id='field-is-eploitation-year', placeholder=_('2020'), value=data.is_exploitation_year, error=errors.is_exploitation_year, classes=['constrol-medium']) }}
+      {{form.select('is_sector_strategy', id='the_is_sector_strategy', label=_('Отрасль из Стратегии ЦТ'), options=[
+             {'value': 'Безопасность'}
+           , {'value': 'Государственное управление'}
+           , {'value': 'Здравоохранение'}
+           , {'value': 'Имущество и земельные отношения'}
+           , {'value': 'Информационная безопасность'}
+           , {'value': 'Кадровое обеспечение цифровой экономики'}
+           , {'value': 'Культура'}
+           , {'value': 'Образование и наука'}
+           , {'value': 'Промышленность'}
+           , {'value': 'Развитие городской среды'}
+           , {'value': 'Связь'}
+           , {'value': 'Сельское хозяйство'}
+           , {'value': 'Социальная сфера'}
+           , {'value': 'Строительство'}
+           , {'value': 'Торговля и предпринимательство'}
+           , {'value': 'Транспорт и логистика'}
+           , {'value': 'Туризм'}
+           , {'value': 'Физическая культура и спорт'}
+           , {'value': 'Финансовые услуги'}
+           , {'value': 'Экология и природопользование'}
+          ], selected=data.is_sector_strategy if data.is_sector_strategy else '0', is_required=false) 
+      }}
+      {{form.input('url', label=_('URL на ИС'), id='field-is-eploitation-year', placeholder=_('http://example.ru'), value=data.url, error=errors.url, classes=['constrol-medium']) }}
+      
+    {% elif data.data_type=='Пространственные данные'%}
+      {{form.select('dim_data_format', id='the_dim_data_forma', label=_('Формат пространственных данных'), options=[
+              {'value': 'Картографические материалы'}
+            , {'value': 'Картографические слои'}
+            , {'value': 'Сведения с указанием координат, в том числе в табличном виде'} 
+            , {'value': 'В виде перечня, реестра'}
+            ], selected=data.dim_data_forma if data.dim_data_forma else '0', is_required=false) 
+        }}  
+      {{form.select('dim_representation_method', id='the_representation_method', label=_('Способ представления данных'), options=[
+              {'value': 'Векторные'}
+            , {'value': 'Видеозапись'}
+            , {'value': 'Растровая'} 
+            , {'value': 'Текстовая / табличная'}
+            , {'value': 'Трехмерная модель'} 
+            , {'value': 'Триангуляционная нерегулярная сеть'}
+            ], selected=data.dim_representation_method if data.dim_representation_method else '0', is_required=false) 
+        }}
+        {{form.input('dim-create-data', label=_('Дата создания данных'), id='field-dim-create-data', placeholder=_(' '), value=data.dim_data_create_date, error=errors.dim_data_create_date, classes=['constrol-medium']) }}
+        {{form.input('dim_land_state_date', label=_('Дата состояния местности'), id='field-dim_land_state_date', placeholder=_(' '), value=data.dim_land_state_date, error=errors.dim_land_state_date, classes=['constrol-medium']) }}
+        {{form.select('dim_land_state_status', id='dim_land_state_status', label=_('Статус состояния данных'), options=[
+            {"value": "Завершенный"},
+            {"value": "Исторический архив"},
+            {"value": "Планируемый к обновлению"},
+            {"value": "Постоянно обновляемый"},
+            {"value": "Создаваемый"},
+            {"value": "Требуемый"},
+            {"value": "Устаревший"}
+          ], selected=data.dim_land_state_status if data.dim_land_state_status else '0', is_required=false)
+        }}
+        {{form.input('dim_carthographic_prejection', label=_('Картографическая проекция'), id='field-dim_carthographic_prejection', placeholder=_(' '), value=data.dim_carthographic_prejection, error=errors.dim_carthographic_prejection, classes=['constrol-medium']) }}
+        {{form.input('dim_coordinate_system', label=_('Координатная система'), id='field-coordinate-system', placeholder=_('Координатная система'), value=data.dim_coordinate_system, error=errors.dim_coordinate_system, classes=['constrol-medium']) }}
+        
+        
+        {{form.input('url', label=_('Ссылка для подключения данных'), id='field-is-eploitation-year', placeholder=_('http://example.ru'), value=data.url, error=errors.url, classes=['constrol-medium']) }}
+
+        {{form.select('dim_access', id='dim_access', label=_('Уровень досутпа'), options=[
+              {'value': 'информация для служебного пользования'}
+            , {'value': 'не установлено'}
+            , {'value': 'открытая информация'}
+            , {'value': 'информация с ограниченным доступом'}
+            , {'value': 'секретная информация'} 
+            ], selected=data.dim_access if data.dim_access else '0', is_required=false) 
+        }}
+        {{form.select('dim_data_type', id='the_dim_data_type', label=_('Вид пространственных данных или материалов'), options=[
+          {"value":"Атлас"},
+          {"value":"Ведомость"},
+          {"value":"Выписка из Единого государственного реестра недвижимости"},
+          {"value":"Газопровод"},
+          {"value":"Генеральный план"},
+          {"value":"Гидрогеологическая карта"},
+          {"value":"Гидрогеологические заключения о состоянии подземных вод и степени их защищенности на территориях кладбищ"},
+          {"value":"Государственный контракт"},
+          {"value":"Границы зон санитарной охраны"},
+          {"value":"Данные мониторинга"},
+          {"value":"Дело"},
+          {"value":"Документ"},
+          {"value":"Землеустроительное дело"},
+          {"value":"Инженерно-геологические изыскания"},
+          {"value":"Инженерно-топографический план"},
+          {"value":"Иные пространственные данные и материалы"},
+          {"value":"Исполнительная съемка"},
+          {"value":"Карта"},
+          {"value":"Карта(план)"},
+          {"value":"Карта границ зон с особыми условиями использования территории поселения"},
+          {"value":"Карта границ населенных пунктов"},
+          {"value":"Карта зон с особыми условиями и спользования территории"},
+          {"value":"Карта планируемого размещения объектов местного значения"},
+          {"value":"Карта развития опасных экзогенных геологических процессов"},
+          {"value":"Карта функциональных зон поселения"},
+          {"value":"Карта схематопографо-геодезической изученности"},
+          {"value":"Карто-грамматопографо-геодезической изученности района"},
+          {"value":"Картографические материалы"},
+          {"value":"Картосхема"},
+          {"value":"Карты генерального плана в векторном формате"},
+          {"value":"Каталог координат"},
+          {"value":"Каталог координат пунктов геодезических сетей"},
+          {"value":"Копия генеральной схемы газоснабжения и газификации"},
+          {"value":"Материалы инженерно-геологического изыскания"},
+          {"value":"Материалы космической съемки, ДЗЗ"},
+          {"value":"Межевое дело"},
+          {"value":"Межевой план"},
+          {"value":"Местонахождение подземных вод"},
+          {"value":"Нормативно-правовой акт"},
+          {"value":"Нормативно-правовой акт о создании"},
+          {"value":"Обзорная схема"},
+          {"value":"Обоснование схемы территориального планирования"},
+          {"value":"Объекты"},
+          {"value":"Отчет"},
+          {"value":"План границ и НПА"},
+          {"value":"План границ особо охраняемой территории"},
+          {"value":"План организационно-хозяйственного устройства"},
+          {"value":"План площадки работ с расположением выработок"},
+          {"value":"Положение"},
+          {"value":"Постановление"},
+          {"value":"Правила землепользования и застройки"},
+          {"value":"Продольный профиль"},
+          {"value":"Проект"},
+          {"value":"Проект внутрихозяйственного землеустройства"},
+          {"value":"Проект внутрихозяйственного охотустройства"},
+          {"value":"Проект жилого кирпично-монолитного дома"},
+          {"value":"Проект межевания территории"},
+          {"value":"Проект межхозяйственного землеустройства"},
+          {"value":"Проект межхозяйственного охотустройства"},
+          {"value":"Проект планировки и застройки территории"},
+          {"value":"Проект планировки и межевания территории"},
+          {"value":"Проект планировки и проект межевания территории"},
+          {"value":"Проект планировки территории"},
+          {"value":"Проект территориального планирования"},
+          {"value":"Проект установления водоохранных зон"},
+          {"value":"Проектное предложение"},
+          {"value":"Рабочий проект"},
+          {"value":"Сведения о границах насленных пунктов"},
+          {"value":"Сведения с указанием координат(232-р)"},
+          {"value":"Ситуационный план из технического паспорта"},
+          {"value":"Сопроводительная текстовая документация"},
+          {"value":"Спутниковый снимок"},
+          {"value":"Строительство автодороги"},
+          {"value":"Схема"},
+          {"value":"Схематическаякарта"},
+          {"value":"Таблица"},
+          {"value":"Территориальное планирование"},
+          {"value":"Технические паспорта объектов улично-дорожной сети и внутриквартальных проездов района"},
+          {"value":"Технический отчет"},
+          {"value":"Технический отчет в цифровом виде"},
+          {"value":"Технический отчет по картографическим работам"},
+          {"value":"Технический паспорт"},
+          {"value":"Техническое задание"},
+          {"value":"Техническое задание на выполнение инженерно-геодезических изысканий"},
+          {"value":"Техническое заключение по результатам инженерного обследования строительных конструкций основного здания"},
+          {"value":"Топографическая карта красных линий, соответствующих разработанным"},
+          {"value":"Топографическая карта расположения"},
+          {"value":"Топографическая съемка"},
+          {"value":"Топографический план"},
+          {"value":"Цифровая карта"},
+          {"value":"Цифровая схема"},
+          {"value":"Цифровая топографическая основа"},
+          {"value":"Цифровая топографическая съемка"},
+          {"value":"Цифровой адресный план"},
+          {"value":"Цифровой аэрофотоснимок"},
+          {"value":"Цифровой градостроительный план"},
+          {"value":"Цифровой инвентаризационный план"},
+          {"value":"Цифровой кадастровый план"},
+          {"value":"Цифровой космический план"},
+          {"value":"Цифровой космическийс нимок"},
+          {"value":"Цифровой межевой план"},
+          {"value":"Цифровой ортофото план"},
+          {"value":"Цифровой план"},
+          {"value":"Цифровой технический план"},
+          {"value":"Цифровой топографический план"},
+          {"value":"Цифровые ортофотопланы"},
+          {"value":"Цифровые топографические карты"},
+          {"value":"Часть топографического плана"},
+          {"value":"Чертеж межевания автомобильной дороги"},
+          {"value":"Чертежи"},
+          {"value":"Экспертное заключение по результатам технического обследования объекта"}], selected=data.dim_geo_protocol if data.dim_geo_protocol else '0', is_required=false) 
+        }}
+        {{form.input('dim_gis', label=_('Используется в ГеоИС'), id='field-dim_gis', placeholder=_(' '), value=data.dim_gis, error=errors.dim_gis, classes=['constrol-medium'])}}
+        
+        {{form.select('dim_refresh_period', id='dim_refresh_period', label=_('Периодичность актуализации'), options=[
+              { "value": "Дважды в год" },
+              { "value": "Ежегодно" },
+              { "value": "Ежедневно" },
+              { "value": "Ежеквартально" },
+              { "value": "Ежемесячно" },
+              { "value": "Еженедельно" },
+              { "value": "Не запланировано" }
+          ], selected=data.dim_refresh_period if data.dim_refresh_period else '0', is_required=false)
+        }}
+        {{form.input('dim_accuracy', label=_('Масштаб или точность пространственных данных'), id='field-dim_accuracy', placeholder=_(' '), value=data.dim_accuracy, error=errors.dim_accuracy, classes=['constrol-medium'])}}
+      {% elif data.data_type=='Справочники'%}
+        {{form.select('reestr_actual_period', id='reestr_actual_period', label=_('Периодичность обновления'), options=[
+              { "value": "Дважды в год" },
+              { "value": "Раз в год" },
+              { "value": "Ежегодно" },
+              { "value": "Ежедневно" },
+              { "value": "Ежеквартально" },
+              { "value": "Ежемесячно" },
+              { "value": "Еженедельно" },
+              { "value": "Раз в полгода" },
+              { "value": "Не запланировано" }
+          ], selected=data.reestr_actual_period if data.reestr_actual_period else '0', is_required=false)
+        }}
+        {{form.input('reestr_link_doc', label=_('Состав данных или ссылка на документацию'), id='field-reestr_link_doc', placeholder=_(' '), value=data.responsible_person, error=errors.responsible_person, classes=['constrol-medium']) }}
+        {{form.select('reestr_exist_api', id='reestr_exist_api', label=_('Наличие API'), options=[
+               {'value': 'да'}
+             , {'value': 'нет'}
+            ], selected=data.reestr_exist_api if data.reestr_exist_api else '0', is_required=false) 
+        }}
+        {{form.select('reestr_access', id='reestr_access', label=_('Уровень доступа'), options=[
+               {'value': 'информация для служебного пользования'}
+             , {'value': 'информация с ограниченным доступом'}
+             , {'value': 'не установлено'}
+             , {'value': 'нет данных'}
+             , {'value': 'открытая информация'}
+             , {'value': 'секретная информация'}
+             , {'value': 'совершенно секретная информация'}
+            ], selected=data.reestr_access if data.reestr_access else '0', is_required=false) 
+        }}
+        {{form.input('reestr_person_contact', label=_('Контактные данные'), id='reestr_person_contact', placeholder=_('телефон почта'), value=data.reestr_person_contact, error=errors.reestr_person_contact, classes=['constrol-medium']) }}
+      {% endif %}
+{% endblock %}

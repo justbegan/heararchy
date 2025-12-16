@@ -1,0 +1,390 @@
+{% ckan_extends %}
+
+{% block extras %}
+   <tr>
+       <th scope="row" class="dataset-label">{{ _("Тип") }}</th>
+       <td class="dataset-details">{{ pkg_dict.data_type }}</td>
+   </tr>
+   
+   {% if pkg_dict.data_type=='Отчетные данные' %}
+        {% if pkg_dict.report_type %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Вид отчета") }}</th>
+                <td class="dataset-details">{{ pkg_dict.report_type }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Вид отчета")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %} 
+        {% if pkg_dict.report_data_format %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Формат отчета") }}</th>
+                <td class="dataset-details">{{ pkg_dict.report_data_format }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Формат отчета")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.report_category %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Категория отчета") }}</th>
+                <td class="dataset-details">{{ pkg_dict.report_category }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Категория отчета")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.url %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Источник данных") }}</th>
+                <td class="dataset-details">{{ pkg_dict.url }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Источник данных")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.report_refresh_period %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Периодичность обновления отчета") }}</th>
+                <td class="dataset-details">{{ pkg_dict.report_refresh_period }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Периодичность обновления отчета")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.responsible_person %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Ответственное лицо") }}</th>
+                <td class="dataset-details">{{ pkg_dict.responsible_person }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Ответственное лицо") }}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.report_adresat %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Адресат очтета") }}</th>
+                <td class="dataset-details">{{ pkg_dict.report_adresat }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Адресат очтета")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+
+        {% endif %}
+        {% if pkg_dict.report_executer %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Исполнитель отчета") }}</th>
+                <td class="dataset-details">{{ pkg_dict.report_executer }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Исполнитель отчета")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.report_access_level %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Уровень доступа") }}</th>
+                <td class="dataset-details">{{ pkg_dict.report_access_level }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Уровень доступа")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+      
+   {% elif pkg_dict.data_type=='ИТ-ресурсы' %}
+        {% if pkg_dict.is_data_list %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Перечень данных в ИС") }}</th>
+                <td class="dataset-details">{{ pkg_dict.is_data_list }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Перечень данных в ИС")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.responsible_person %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Ответственное лицо") }}</th>
+                <td class="dataset-details">{{ pkg_dict.responsible_person }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Ответственное лицо") }}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.is_status %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Статус ИС") }}</th>
+                <td class="dataset-details">{{ pkg_dict.is_status}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Статус ИС")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.is_exploitation_year %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Год ввода в эксплуатацию ИС") }}</th>
+                <td class="dataset-details">{{ pkg_dict.is_exploitation_year}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Год ввода в эксплуатацию ИС")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.is_sector_strategy %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Отрасль из Стратегии ЦТ") }}</th>
+                <td class="dataset-details">{{ pkg_dict.is_sector_strategy}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Отрасль из Стратегии ЦТ")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+      <!-- {% if pkg_dict.is_url %}
+          <tr>
+              <th scope="row" class="dataset-label">{{ _("URL на ИС") }}</th>
+              <td class="dataset-details">{{ pkg_dict.url}}</td>
+          </tr>
+      {% else %}
+          <tr>
+              <th scope="row" class="dataset-label">{{ _("URL на ИС")}}</th>
+              <td class="dataset-details">- Нет данных -</td>
+          </tr>
+      {% endif %} -->
+   {% elif pkg_dict.data_type=='Пространственные данные' %}
+    {% if pkg_dict.author %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Владелец данных") }}</th>
+                <td class="dataset-details" property="dc:creator">{{ pkg_dict.author }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Владелец данных")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+    {% if pkg_dict.dim_data_format %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Формат пространственных данных") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_data_format}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Формат пространственных данных")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_data_type %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Вид пространственных данных или материалов") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_data_type}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Вид пространственных данных или материалов")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_gis %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Используется в ГеоИС") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_gis}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Используется в ГеоИС")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_representation_method %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Способ представления данных") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_representation_method}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Способ представления данных")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_coordinate_system %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Координатная система") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_coordinate_system}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Координатная система")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_carthographic_projection %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Картографическая проекция") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_carthographic_projection}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Картографическая проекция")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_accuracy %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Масштаб или точность пространственных данных") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_accuracy}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Масштаб или точность пространственных данных")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_data_create_date %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Дата создания данных") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_data_create_date }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Дата создания данных") }}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_land_state_date %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Дата состояния местности") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_land_state_date}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Дата состояния местности")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_land_state_status %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Статус состояния данных") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_land_state_status}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Статус состояния данных")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_refresh_period %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Периодичность актуализации") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_refresh_period}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Периодичность актуализации")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.dim_access %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Уровень доступа") }}</th>
+                <td class="dataset-details">{{ pkg_dict.dim_access}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Уровень доступа")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+
+
+
+    {% elif pkg_dict.data_type=='Справочники' %}
+        {% if pkg_dict.reestr_actual_period %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Периодичность обновления") }}</th>
+                <td class="dataset-details">{{ pkg_dict.reestr_actual_period }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Периодичность обновления")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.reestr_link_doc %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Состав данных или ссылка на документацию") }}</th>
+                <td class="dataset-details">{{ pkg_dict.reestr_link_doc }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Состав данных или ссылка на документацию") }}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.reestr_exist_api %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Наличие API") }}</th>
+                <td class="dataset-details">{{ pkg_dict.reestr_exist_api}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Наличие API")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.reestr_access %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Уровень доступа") }}</th>
+                <td class="dataset-details">{{ pkg_dict.reestr_access}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Уровень доступа")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}
+        {% if pkg_dict.reestr_person_contact %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Контактные данные") }}</th>
+                <td class="dataset-details">{{ pkg_dict.reestr_person_contact}}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <th scope="row" class="dataset-label">{{ _("Контактные данные")}}</th>
+                <td class="dataset-details">- Нет данных -</td>
+            </tr>
+        {% endif %}  
+      
+      
+      
+      
+      
+      
+      
+
+   {% endif %}
+{% endblock %}
